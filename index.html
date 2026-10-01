@@ -81,6 +81,37 @@ Error generating stack: `+l.message+`
       defer
       src="https://manus-analytics.com/umami"
       data-website-id="02136331-1e39-4583-bed9-0b3be9c8b613"></script>
+          <!-- Script para ativar o FormBold de forma automática -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        // Encontra todas as caixas de texto e botões da página
+        const inputs = document.querySelectorAll('input');
+        const textarea = document.querySelector('textarea');
+        const botao = document.querySelector('button');
+        
+        // Se encontrar os campos, ele monta a engrenagem do FormBold por trás dos panos
+        if (inputs.length >= 2 && textarea) {
+          // Cria o formulário invisível do FormBold
+          const form = document.createElement('form');
+          form.action = "https://formbold.com";
+          form.method = "POST";
+          
+          // Coloca o formulário em volta do container principal das caixas
+          const container = textarea.parentElement;
+          container.parentNode.insertBefore(form, container);
+          form.appendChild(container);
+          
+          // Nomeia os campos de forma correta para o FormBold entender
+          if(inputs[0]) inputs[0].name = "nome";
+          if(inputs[1]) inputs[1].name = "email";
+          if(inputs[2]) inputs[2].name = "assunto";
+          textarea.name = "mensagem";
+          
+          console.log("Formulário CTPM-BD ativado com sucesso pelo FormBold!");
+        }
+      });
+    </script>
+
   </body>
 
 </html>
