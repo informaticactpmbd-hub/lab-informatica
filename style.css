@@ -1,0 +1,1515 @@
+/* [EDITAR: CORES] Cores principais do site */
+:root {
+  --azul-marinho: #102b55;
+  --azul-botao: #1b427d;
+  --laranja: #e67e22;
+  --fundo: #eef4fb;
+  --texto: #334155;
+  --branco: #ffffff;
+  --sombra: 0 10px 30px rgba(16, 43, 85, 0.14);
+}
+
+/* [BASE] Faz tamanhos e espaçamentos se comportarem melhor */
+* {
+  box-sizing: border-box;
+}
+
+/* [BASE] Aparência geral do corpo da página */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+/* [SEÇÃO: CABEÇALHO] Mantém a barra presa no topo ao rolar */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--branco);
+  box-shadow: 0 4px 18px rgba(16, 43, 85, 0.12);
+}
+
+/* [CABEÇALHO] Organiza marca e menu na mesma linha */
+.cabecalho-interno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+/* [MARCA] Junta brasão e textos */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 250px;
+  color: var(--azul-marinho);
+  text-decoration: none;
+}
+
+/* [MARCA] Tamanho do brasão */
+.marca img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+/* [MARCA] Coloca nome da escola acima do nome do laboratório */
+.marca-textos {
+  display: flex;
+  flex-direction: column;
+}
+
+/* [MARCA] Texto pequeno laranja */
+.marca-escola {
+  color: var(--laranja);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* [MARCA] Nome principal em fonte clássica */
+.marca-nome {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: bold;
+  line-height: 1.15;
+}
+
+/* [SEÇÃO: MENU] Organiza os links do menu */
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+/* [MENU] Aparência comum dos links */
+.menu a {
+  padding: 8px 4px;
+  color: #475569;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* [MENU] Efeito ao passar o mouse */
+.menu a:hover {
+  color: var(--azul-marinho);
+  transform: translateY(-1px);
+}
+
+/* [MENU: PLANEJAMENTO] Botão de maior destaque */
+.menu .menu-planejamento {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--laranja);
+  color: #17233a;
+  box-shadow: 0 8px 18px rgba(230, 126, 34, 0.28);
+}
+
+/* [CELULAR] Botão de menu escondido no computador */
+.botao-menu {
+  display: none;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--azul-marinho);
+  color: var(--branco);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* [SEÇÃO: APRESENTAÇÃO] Fundo azul-marinho com brilhos suaves */
+.apresentacao {
+  padding: 26px 20px 42px;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(245, 184, 55, 0.18), transparent 30%),
+    radial-gradient(circle at 85% 20%, rgba(57, 125, 211, 0.28), transparent 32%),
+    var(--azul-marinho);
+}
+
+/* [APRESENTAÇÃO] Limita a largura e centraliza o conteúdo */
+.apresentacao-interna {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* [APRESENTAÇÃO] Frase pequena acima do banner */
+.apresentacao-selo {
+  margin: 0 0 16px;
+  color: rgba(191, 219, 254, 0.85);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.32em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* [EDITAR: BANNER] Moldura arredondada da imagem principal */
+.banner-moldura {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.30);
+}
+
+/* [BANNER] Faz a imagem ocupar toda a moldura sem deformar */
+.banner-moldura img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* [APRESENTAÇÃO: BOTÕES] Centraliza os dois atalhos */
+.apresentacao-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* [BOTÕES] Base comum dos botões da apresentação */
+.botao-destaque,
+.botao-contorno,
+.botao-planejamento {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* [BOTÃO] Atalho amarelo para atividades */
+.botao-destaque {
+  background: #fbbf24;
+  color: var(--azul-marinho);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* [BOTÃO] Atalho transparente para cursos */
+.botao-contorno {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: var(--branco);
+}
+
+/* [BOTÕES] Pequeno movimento ao passar o mouse */
+.botao-destaque:hover,
+.botao-contorno:hover,
+.botao-planejamento:hover {
+  transform: translateY(-3px);
+}
+
+/* [EDITAR: INFORMAÇÕES RÁPIDAS] Faixa com três dados do laboratório */
+.informacoes-rapidas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  margin-top: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--branco);
+}
+
+/* [INFORMAÇÕES RÁPIDAS] Cada bloco da faixa */
+.informacoes-rapidas div {
+  padding: 16px 20px;
+}
+
+/* [INFORMAÇÕES RÁPIDAS] Linhas entre os blocos */
+.informacoes-rapidas div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* [INFORMAÇÕES RÁPIDAS] Nome pequeno de cada dado */
+.informacoes-rapidas span {
+  display: block;
+  color: #bfdbfe;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* [INFORMAÇÕES RÁPIDAS] Valor principal de cada dado */
+.informacoes-rapidas strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 24px;
+}
+
+/* [SEÇÃO: PLANEJAMENTO] Espaço ao redor do cartão dos professores */
+.planejamento {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 42px 20px 54px;
+}
+
+/* [PLANEJAMENTO] Cartão branco com destaque laranja */
+.planejamento-cartao {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 30px;
+  border: 2px solid rgba(230, 126, 34, 0.35);
+  border-radius: 26px;
+  background: linear-gradient(135deg, #ffffff, #fff7ed);
+  box-shadow: var(--sombra);
+}
+
+/* [PLANEJAMENTO] Ícone em círculo */
+.planejamento-icone {
+  display: grid;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffedd5;
+  font-size: 36px;
+}
+
+/* [PLANEJAMENTO] Textos ocupam o espaço do meio */
+.planejamento-textos {
+  flex: 1;
+}
+
+/* [PLANEJAMENTO] Selo laranja acima do título */
+.selo {
+  margin: 0;
+  color: var(--laranja);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* [PLANEJAMENTO] Título do cartão */
+.planejamento-textos h2 {
+  margin: 8px 0;
+  color: var(--azul-marinho);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+/* [PLANEJAMENTO] Texto explicativo */
+.planejamento-textos p:last-child {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* [BOTÃO: PLANEJAMENTO] Botão principal de acesso */
+.botao-planejamento {
+  flex: 0 0 auto;
+  background: var(--laranja);
+  color: #17233a;
+  box-shadow: 0 12px 24px rgba(230, 126, 34, 0.30);
+}
+
+/* [SEÇÃO: CAMINHOS] Área de busca e atalhos principais */
+.caminhos {
+  padding: 64px 20px;
+  background: var(--branco);
+}
+
+/* [CAMINHOS] Limita a largura e centraliza */
+.caminhos-interna {
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+/* [CAMINHOS] Título à esquerda e busca à direita */
+.caminhos-cabecalho {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 30px;
+}
+
+/* [CAMINHOS] Título da seção */
+.caminhos-cabecalho h2 {
+  margin: 8px 0 0;
+  color: var(--azul-marinho);
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -0.02em;
+}
+
+/* [EDITAR: BUSCA] Caixa do campo de procura */
+.busca {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 390px);
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  background: var(--branco);
+  box-shadow: 0 8px 22px rgba(16, 43, 85, 0.08);
+}
+
+/* [BUSCA] Destaque quando a pessoa está digitando */
+.busca:focus-within {
+  border-color: #2a7480;
+  box-shadow: 0 0 0 4px rgba(42, 116, 128, 0.14);
+}
+
+/* [BUSCA] Ícone de lupa */
+.busca-icone {
+  color: #94a3b8;
+  font-size: 24px;
+  line-height: 1;
+}
+
+/* [BUSCA] Campo onde a pessoa digita */
+.busca input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: var(--texto);
+  font: inherit;
+}
+
+/* [BUSCA] Botão para apagar o texto digitado */
+.limpar-busca {
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* [BUSCA: RESULTADOS] Caixa que aparece abaixo do campo */
+.resultados-busca {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 10px);
+  right: 0;
+  left: 0;
+  overflow: hidden;
+  border: 1px solid #dbe4ef;
+  border-radius: 16px;
+  background: var(--branco);
+  box-shadow: 0 22px 44px rgba(16, 43, 85, 0.20);
+}
+
+/* [BUSCA: RESULTADOS] Remove marcadores da lista */
+.resultados-busca ul {
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+
+/* [BUSCA: RESULTADO] Cada item encontrado */
+.resultados-busca a {
+  display: block;
+  padding: 12px;
+  border-radius: 11px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.resultados-busca a:hover,
+.resultados-busca a:focus {
+  background: #eef6f7;
+}
+
+/* [BUSCA: RESULTADO] Nome do destino encontrado */
+.resultados-busca strong {
+  display: block;
+  color: var(--azul-marinho);
+}
+
+/* [BUSCA: RESULTADO] Explicação curta do destino */
+.resultados-busca span {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* [BUSCA] Mensagem de quantidade ou nenhum resultado */
+.mensagem-busca {
+  margin: 0;
+  padding: 11px 16px;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* [ACESSIBILIDADE] Texto ouvido por leitores de tela, sem aparecer */
+.somente-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* [EDITAR: CAMINHOS] Grade com os três cartões principais */
+.caminho-cartoes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+/* [CAMINHO] Cartão clicável de atalho */
+.caminho-cartao {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid #dbe4ef;
+  border-radius: 16px;
+  background: var(--branco);
+  color: var(--texto);
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(16, 43, 85, 0.07);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* [CAMINHO] Efeito ao passar o mouse */
+.caminho-cartao:hover {
+  transform: translateY(-4px);
+  border-color: #2a7480;
+  box-shadow: 0 16px 32px rgba(16, 43, 85, 0.14);
+}
+
+/* [CAMINHO] Ícone dentro de um quadrado azul-claro */
+.caminho-icone {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 13px;
+  background: #dbeafe;
+  font-size: 23px;
+}
+
+/* [CAMINHO] Textos ocupam o meio do cartão */
+.caminho-textos {
+  flex: 1;
+}
+
+.caminho-textos strong {
+  display: block;
+  color: var(--azul-marinho);
+}
+
+.caminho-textos span {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* [CAMINHO] Seta no lado direito */
+.caminho-seta {
+  color: #94a3b8;
+  font-size: 30px;
+  line-height: 1;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.caminho-cartao:hover .caminho-seta {
+  transform: translateX(4px);
+  color: #2a7480;
+}
+
+/* [SEÇÃO: OFICINA] Atividades dos professores por etapa e sala */
+.oficina {
+  padding: 64px 20px;
+  background: linear-gradient(135deg, #eff6ff, #f8fafc);
+}
+
+.oficina-interna {
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+.oficina-cabecalho {
+  margin-bottom: 30px;
+}
+
+.oficina-cabecalho h2 {
+  margin: 8px 0 12px;
+  color: var(--azul-marinho);
+  font-size: clamp(32px, 4vw, 44px);
+  letter-spacing: -0.02em;
+}
+
+.oficina-cabecalho p:last-child {
+  max-width: 720px;
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* [OFICINA: CRIANÇAS] Aviso bem visível para o 1º ao 5º ano */
+.aviso-criancas {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 22px;
+  padding: 22px 24px;
+  border: 3px solid #fcd34d;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #fffbeb, #ffffff 55%, #ecfeff);
+  box-shadow: 0 14px 30px rgba(217, 119, 6, 0.14);
+}
+
+.aviso-criancas-icone {
+  display: grid;
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border-radius: 20px;
+  background: #fbbf24;
+  color: var(--azul-marinho);
+  font-size: 38px;
+}
+
+.aviso-criancas p {
+  margin: 0;
+  color: #b45309;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.aviso-criancas h3 {
+  margin: 4px 0;
+  color: var(--azul-marinho);
+  font-size: clamp(24px, 3vw, 32px);
+}
+
+.aviso-criancas span {
+  font-size: 18px;
+}
+
+/* [OFICINA: ETAPAS] Três cartões de etapa */
+.etapas-oficina {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.etapa-botao {
+  min-height: 126px;
+  padding: 22px;
+  border: 2px solid #dbe4ef;
+  border-radius: 20px;
+  background: var(--branco);
+  color: var(--azul-marinho);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(16, 43, 85, 0.07);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.etapa-botao:hover {
+  transform: translateY(-4px);
+  border-color: #2a7480;
+}
+
+.etapa-botao.selecionada {
+  border-color: var(--azul-marinho);
+  background: var(--azul-marinho);
+  color: var(--branco);
+  box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.55), 0 20px 36px rgba(16, 43, 85, 0.24);
+}
+
+.comece-aqui {
+  display: block;
+  margin-bottom: 8px;
+  color: #fbbf24;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.etapa-botao strong {
+  display: block;
+  font-size: 25px;
+}
+
+.etapa-subtitulo {
+  display: block;
+  margin-top: 8px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.etapa-botao.selecionada .etapa-subtitulo {
+  color: #dbeafe;
+}
+
+/* [OFICINA: SALAS] Caixa com as salas da etapa */
+.salas-oficina {
+  margin-top: 28px;
+  padding: 26px;
+  border: 1px solid #dbe4ef;
+  border-radius: 22px;
+  background: var(--branco);
+  box-shadow: 0 10px 26px rgba(16, 43, 85, 0.08);
+}
+
+.salas-rotulo {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.salas-oficina h3 {
+  margin: 6px 0 20px;
+  color: var(--azul-marinho);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+}
+
+.salas-botoes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* [OFICINA: CRIANÇAS] Cinco salas grandes, uma para cada ano */
+.salas-botoes.salas-criancas {
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.sala-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 72px;
+  padding: 14px;
+  border: 2px solid #dbe4ef;
+  border-radius: 17px;
+  background: #f8fafc;
+  color: #475569;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.sala-botao:hover {
+  transform: translateY(-3px);
+  border-color: #2a7480;
+  color: var(--azul-marinho);
+}
+
+.sala-botao.selecionada {
+  border-color: #2a7480;
+  background: #2a7480;
+  color: var(--branco);
+  box-shadow: 0 14px 28px rgba(42, 116, 128, 0.28);
+}
+
+.sala-icone {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: #fef3c7;
+  font-size: 24px;
+}
+
+.sala-botao.selecionada .sala-icone {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* [OFICINA: CRIANÇAS] Botões altos, desenho grande e número fácil de ler */
+.salas-criancas .sala-botao {
+  flex-direction: column;
+  min-height: 132px;
+  padding: 18px 10px;
+  border-width: 3px;
+  border-radius: 22px;
+  color: var(--azul-marinho);
+  font-size: 24px;
+}
+
+.salas-criancas .sala-icone {
+  flex-basis: 62px;
+  width: 62px;
+  height: 62px;
+  border-radius: 19px;
+  font-size: 38px;
+}
+
+.salas-criancas .sala-botao.selecionada {
+  border-color: #f59e0b;
+  background: #2a7480;
+  color: var(--branco);
+  box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.45), 0 18px 32px rgba(42, 116, 128, 0.30);
+}
+
+/* [OFICINA: ATIVIDADES] Lista de cartões da sala */
+.atividades-oficina {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.atividade-cartao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  padding: 28px;
+  border: 1px solid #dbe4ef;
+  border-radius: 22px;
+  background: var(--branco);
+  box-shadow: 0 10px 26px rgba(16, 43, 85, 0.08);
+}
+
+.atividade-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.etiqueta-disciplina,
+.etiqueta-sala {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.etiqueta-disciplina {
+  background: #2a7480;
+  color: var(--branco);
+}
+
+.etiqueta-sala {
+  border: 1px solid #cbd5e1;
+  color: #64748b;
+}
+
+.atividade-textos h3 {
+  margin: 0 0 10px;
+  color: var(--azul-marinho);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+}
+
+.atividade-textos p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.atividade-professor {
+  margin-top: 16px !important;
+  color: #64748b;
+  font-weight: bold;
+}
+
+.atividade-botao {
+  flex: 0 0 auto;
+  padding: 16px 22px;
+  border-radius: 14px;
+  background: var(--azul-marinho);
+  color: var(--branco);
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 12px 24px rgba(16, 43, 85, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.atividade-botao:hover {
+  transform: translateY(-3px);
+  background: var(--azul-botao);
+}
+
+/* [OFICINA: CRIANÇAS] Cartão e botão de abrir maiores */
+.atividade-cartao.atividade-crianca {
+  border: 3px solid rgba(42, 116, 128, 0.35);
+}
+
+.atividade-crianca .atividade-textos h3 {
+  font-size: 34px;
+}
+
+.atividade-crianca .atividade-textos p {
+  font-size: 18px;
+}
+
+.atividade-crianca .atividade-botao {
+  min-height: 72px;
+  padding: 20px 28px;
+  border-radius: 18px;
+  background: #2a7480;
+  font-size: 21px;
+}
+
+.atividade-vazia {
+  padding: 38px 24px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 22px;
+  background: var(--branco);
+  text-align: center;
+}
+
+.atividade-vazia strong,
+.atividade-vazia span {
+  display: block;
+}
+
+.atividade-vazia strong {
+  color: var(--azul-marinho);
+  font-size: 19px;
+}
+
+.atividade-vazia span {
+  margin-top: 8px;
+  color: #64748b;
+}
+
+/* [SEÇÕES: RECURSOS, ENEM E CURSOS] Base comum das seções de cartões */
+.secao-simples {
+  padding: 64px 20px;
+}
+
+.recursos,
+.enem {
+  background: var(--branco);
+}
+
+.cursos {
+  background: linear-gradient(135deg, #eff6ff, #f8fafc);
+}
+
+.secao-interna {
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+.secao-media {
+  max-width: 1024px;
+}
+
+.secao-estreita {
+  max-width: 896px;
+}
+
+.secao-cabecalho {
+  margin-bottom: 34px;
+}
+
+.secao-cabecalho h2 {
+  margin: 8px 0 12px;
+  color: var(--azul-marinho);
+  font-size: clamp(32px, 4vw, 44px);
+  letter-spacing: -0.02em;
+}
+
+.secao-cabecalho p:last-child {
+  max-width: 760px;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.grade-cartoes {
+  display: grid;
+  gap: 20px;
+}
+
+.grade-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grade-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* [EDITAR: RECURSOS] Cartão clicável de ferramenta */
+.cartao-link {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid #dbe4ef;
+  border-radius: 20px;
+  background: #f8fafc;
+  color: var(--texto);
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(16, 43, 85, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cartao-link:hover {
+  transform: translateY(-5px);
+  border-color: #2a7480;
+  box-shadow: 0 18px 34px rgba(16, 43, 85, 0.14);
+}
+
+.cartao-logo {
+  display: grid;
+  width: 128px;
+  height: 62px;
+  margin-bottom: 22px;
+  padding: 9px;
+  place-items: center;
+  border-radius: 14px;
+}
+
+.cartao-logo img {
+  max-width: 100%;
+  max-height: 44px;
+  object-fit: contain;
+}
+
+.fundo-verde { background: #ecfdf5; }
+.fundo-violeta { background: #f5f3ff; }
+.fundo-amarelo { background: #fffbeb; }
+
+.cartao-link strong {
+  color: var(--azul-marinho);
+  font-size: 20px;
+}
+
+.cartao-link > span:last-of-type {
+  flex: 1;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.cartao-link em {
+  margin-top: 22px;
+  color: #2a7480;
+  font-style: normal;
+  font-weight: bold;
+}
+
+/* [EDITAR: ENEM E CURSOS] Cartão de plataforma com botão */
+.cartao-plataforma {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid #dbe4ef;
+  border-radius: 20px;
+  background: var(--branco);
+  box-shadow: 0 12px 28px rgba(16, 43, 85, 0.09);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cartao-plataforma:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 38px rgba(16, 43, 85, 0.14);
+}
+
+.cartao-icone {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 18px;
+  place-items: center;
+  border-radius: 17px;
+  background: #dbeafe;
+  font-size: 30px;
+}
+
+/* [EDITAR: LOGOS ENEM] Cards menores com imagens das plataformas */
+.enem .cartao-plataforma {
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.enem .cartao-plataforma h3 {
+  font-size: 22px;
+}
+
+.enem .cartao-plataforma p {
+  font-size: 15px;
+}
+
+.enem .cartao-plataforma a {
+  margin-top: 18px;
+  padding: 11px 14px;
+}
+
+.enem-logo {
+  width: 100%;
+  height: 92px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  object-fit: contain;
+  padding: 12px;
+}
+
+/* [EDITAR: LOGOS CURSOS] Imagens das plataformas de cursos */
+.cursos .grade-cartoes {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.cursos .cartao-plataforma {
+  padding: 18px;
+  border-radius: 16px;
+}
+
+.cursos .cartao-plataforma h3 {
+  font-size: 20px;
+}
+
+.cursos .cartao-plataforma p {
+  font-size: 15px;
+}
+
+.cursos .cartao-plataforma a {
+  margin-top: 18px;
+  padding: 11px 12px;
+}
+
+.curso-logo {
+  width: 100%;
+  height: 82px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  object-fit: contain;
+  padding: 8px;
+}
+
+.curso-logo-larga {
+  padding: 0;
+  object-fit: cover;
+  object-position: left center;
+}
+
+.cartao-plataforma h3 {
+  margin: 0 0 10px;
+  color: var(--azul-marinho);
+  font-size: 24px;
+}
+
+.cartao-plataforma p {
+  flex: 1;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.cartao-plataforma a {
+  display: block;
+  margin-top: 24px;
+  padding: 14px 18px;
+  border-radius: 13px;
+  background: var(--azul-marinho);
+  color: var(--branco);
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cartao-plataforma a:hover {
+  transform: translateY(-2px);
+  background: var(--azul-botao);
+}
+
+/* [SEÇÃO: REGRAS] Cartões das normas do laboratório */
+.regras {
+  background: var(--branco);
+}
+
+.regras-lista {
+  display: grid;
+  gap: 18px;
+}
+
+.regra-cartao {
+  display: flex;
+  gap: 20px;
+  padding: 26px;
+  border-left: 6px solid var(--azul-marinho);
+  border-radius: 18px;
+  background: #f8fafc;
+  box-shadow: 0 8px 22px rgba(16, 43, 85, 0.06);
+}
+
+.regra-cartao h3 {
+  margin: 2px 0 12px;
+  color: var(--azul-marinho);
+  font-size: 22px;
+}
+
+.regra-cartao ul,
+.consequencias ul,
+.acordeao-conteudo ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+.consequencias {
+  margin-top: 24px;
+  padding: 26px;
+  border: 1px solid #bfdbfe;
+  border-radius: 18px;
+  background: #eff6ff;
+  color: var(--azul-marinho);
+}
+
+.consequencias h3 {
+  margin: 0 0 12px;
+}
+
+/* [SEÇÃO: LEGISLAÇÃO] Caixa e áreas que abrem e fecham */
+.legislacao {
+  background: #f4f7fb;
+}
+
+.legislacao-caixa {
+  padding: 34px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #eff6ff, #f8fafc);
+  box-shadow: var(--sombra);
+}
+
+.acordeao {
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid #dbe4ef;
+  border-radius: 16px;
+  background: var(--branco);
+}
+
+.acordeao summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 22px;
+  background: #dbeafe;
+  color: var(--azul-marinho);
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+}
+
+.acordeao summary::-webkit-details-marker {
+  display: none;
+}
+
+.acordeao summary span {
+  font-size: 28px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.acordeao[open] summary span {
+  transform: rotate(180deg);
+}
+
+.acordeao-conteudo {
+  padding: 28px;
+  line-height: 1.7;
+}
+
+.acordeao-conteudo h3 {
+  margin: 0 0 20px;
+  color: var(--azul-marinho);
+  font-size: 27px;
+}
+
+.acordeao-conteudo h4 {
+  margin: 24px 0 8px;
+  color: var(--azul-marinho);
+  font-size: 19px;
+}
+
+.acordeao-conteudo p {
+  margin: 0;
+}
+
+.botao-documento {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 14px 20px;
+  border-radius: 13px;
+  background: var(--azul-marinho);
+  color: var(--branco);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.botao-documento:hover {
+  background: var(--azul-botao);
+}
+
+/* [SEÇÃO: PROJETOS] Cartões dos projetos educacionais */
+.projetos {
+  background: var(--branco);
+}
+
+.projeto-cartao {
+  padding: 28px;
+  border: 1px solid #dbe4ef;
+  border-radius: 20px;
+  background: #f8fafc;
+  box-shadow: 0 12px 28px rgba(16, 43, 85, 0.09);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.projeto-cartao:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 38px rgba(16, 43, 85, 0.14);
+}
+
+.projeto-cartao h3 {
+  margin: 0 0 12px;
+  color: var(--azul-marinho);
+  font-size: 25px;
+}
+
+.projeto-cartao p {
+  line-height: 1.65;
+}
+
+.projeto-ferramentas {
+  padding-top: 14px;
+  border-top: 1px solid #dbe4ef;
+  color: #64748b;
+}
+
+/* [SEÇÃO: CONTATO] Cartão final com e-mail do laboratório */
+.contato {
+  background: #f4f7fb;
+}
+
+.contato-cartao {
+  padding: 38px 30px;
+  border-radius: 24px;
+  background: var(--branco);
+  box-shadow: var(--sombra);
+  text-align: center;
+}
+
+.contato-cartao .cartao-icone {
+  margin: 0 auto 16px;
+}
+
+.contato-cartao h2 {
+  margin: 8px 0 12px;
+  color: var(--azul-marinho);
+  font-size: clamp(32px, 5vw, 46px);
+}
+
+.contato-cartao p {
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+.contato-email {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 24px;
+  padding: 16px 24px;
+  border-radius: 999px;
+  background: var(--azul-marinho);
+  color: var(--branco);
+  font-size: clamp(17px, 3vw, 22px);
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  box-shadow: 0 14px 28px rgba(16, 43, 85, 0.18);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.contato-email:hover {
+  background: var(--azul-botao);
+  transform: translateY(-2px);
+}
+
+.contato-cartao .contato-ajuda {
+  margin-top: 14px;
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* [SEÇÃO: RODAPÉ] Faixa azul-marinho no fim da página */
+.rodape {
+  padding: 30px 20px;
+  background: var(--azul-marinho);
+  color: var(--branco);
+  text-align: center;
+}
+
+/* [RODAPÉ] E-mail clicável */
+.rodape a {
+  color: #ffd8a8;
+  font-weight: bold;
+}
+
+/* [CELULAR] Ajustes para telas de até 900 pixels */
+@media (max-width: 900px) {
+  .cabecalho-interno {
+    flex-wrap: wrap;
+  }
+
+  .marca {
+    min-width: 0;
+  }
+
+  .marca-nome {
+    font-size: 19px;
+  }
+
+  /* [CELULAR] Mostra o botão que abre o menu */
+  .botao-menu {
+    display: block;
+  }
+
+  /* [CELULAR] Menu começa fechado e ocupa a largura toda */
+  .menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 10px;
+  }
+
+  /* [CELULAR] Classe colocada pelo JavaScript para abrir o menu */
+  .menu.aberto {
+    display: flex;
+  }
+
+  .menu a {
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: #f1f5f9;
+    text-align: center;
+  }
+
+  /* [CELULAR] Informações rápidas uma abaixo da outra */
+  .informacoes-rapidas {
+    grid-template-columns: 1fr;
+  }
+
+  .informacoes-rapidas div + div {
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    border-left: 0;
+  }
+
+  /* [CELULAR] Cartão do Planejamento empilhado e centralizado */
+  .planejamento-cartao {
+    flex-direction: column;
+    padding: 28px 22px;
+    text-align: center;
+  }
+
+  .botao-planejamento {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* [CELULAR] Título e busca empilhados */
+  .caminhos-cabecalho {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .busca {
+    width: 100%;
+  }
+
+  /* [CELULAR] Cartões de caminho um abaixo do outro */
+  .caminho-cartoes {
+    grid-template-columns: 1fr;
+  }
+
+  /* [CELULAR] Etapas da Oficina uma abaixo da outra */
+  .etapas-oficina {
+    grid-template-columns: 1fr;
+  }
+
+  .aviso-criancas {
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .salas-oficina {
+    padding: 20px;
+  }
+
+  .salas-botoes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* [CELULAR: CRIANÇAS] Salas grandes em duas colunas */
+  .salas-botoes.salas-criancas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .salas-criancas .sala-botao {
+    min-height: 124px;
+  }
+
+  .atividade-cartao {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 24px 20px;
+  }
+
+  .atividade-botao {
+    text-align: center;
+  }
+
+  /* [CELULAR] Recursos, ENEM e Cursos em uma coluna */
+  .grade-3,
+  .grade-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .cursos .grade-cartoes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .regra-cartao {
+    flex-direction: column;
+    padding: 22px;
+  }
+
+  .legislacao-caixa,
+  .acordeao-conteudo {
+    padding: 22px;
+  }
+}
+
+/* [CELULAR PEQUENO] Cursos em uma coluna */
+@media (max-width: 560px) {
+  .cursos .grade-cartoes {
+    grid-template-columns: 1fr;
+  }
+}
